@@ -48,7 +48,6 @@ void main() {
 	// CUSTOM CODE
 	// get the color of the vertex
 	vec4 color = getVertexColor(Sampler0, gl_VertexIndex, texCoord0);
-	if (color.rgb != vec3(123/255., 123/255., 0)) return; // only works on bossbar textures
 	float alpha = color.a * 255.0;
 	// the vertex renders a bossbar, offset it
 	if (check_alpha(alpha, 1.0)) {

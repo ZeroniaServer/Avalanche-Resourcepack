@@ -21,8 +21,10 @@ void main() {
     if (color.a == 0.0) {
         discard;
     } else if (check_alpha(alpha, 1.0) || check_alpha(alpha, 2.0) || check_alpha(alpha, 3.0)) {
-        if (color.rgb == vec3(123/255., 123/255., 0)) {
+        if (color.rgb == vec3(0.0)) {
             discard;
+        } else if (color.rgb != vec3(1.0)) {
+            color.a = 1.0;
         }
     }
     // END CUSTOM CODE
