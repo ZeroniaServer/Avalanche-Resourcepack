@@ -1,23 +1,11 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
+#include <minecraft:dynamictransforms.glsl>
+#include <minecraft:projection.glsl>
+
 // CUSTOM CODE
 #include <minecraft:emissive_utils.glsl>
-// END CUSTOM CODE
-
-// Can't moj_import in things used during startup, when resource packs don't exist.
-// This is a copy of dynamicimports.glsl and projection.glsl
-layout(std140) uniform DynamicTransforms {
-    mat4 ModelViewMat;
-    mat4 TextureMat;
-    vec4 ColorModulator;
-    vec3 ModelOffset;
-};
-layout(std140) uniform Projection {
-    mat4 ProjMat;
-};
-
-// CUSTOM CODE
 uniform sampler2D Sampler0;
 // END CUSTOM CODE
 
@@ -60,6 +48,7 @@ void main() {
 	// CUSTOM CODE
 	// get the color of the vertex
 	vec4 color = getVertexColor(Sampler0, gl_VertexIndex, texCoord0);
+	if (color.rgb != vec3(123/255., 123/255., 0)) return; // only works on bossbar textures
 	float alpha = color.a * 255.0;
 	// the vertex renders a bossbar, offset it
 	if (check_alpha(alpha, 1.0)) {

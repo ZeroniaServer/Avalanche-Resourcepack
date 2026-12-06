@@ -5,14 +5,7 @@
 #include <minecraft:emissive_utils.glsl>
 // END CUSTOM CODE
 
-// Can't moj_import in things used during startup, when resource packs don't exist.
-// This is a copy of dynamicimports.glsl
-layout(std140) uniform DynamicTransforms {
-    mat4 ModelViewMat;
-    mat4 TextureMat;
-    vec4 ColorModulator;
-    vec3 ModelOffset;
-};
+#include <minecraft:dynamictransforms.glsl>
 
 uniform sampler2D Sampler0;
 
@@ -28,10 +21,8 @@ void main() {
     if (color.a == 0.0) {
         discard;
     } else if (check_alpha(alpha, 1.0) || check_alpha(alpha, 2.0) || check_alpha(alpha, 3.0)) {
-        if (color.rgb == vec3(0.0)) {
+        if (color.rgb == vec3(123/255., 123/255., 0)) {
             discard;
-        } else {
-            color.a = 1.0;
         }
     }
     // END CUSTOM CODE
