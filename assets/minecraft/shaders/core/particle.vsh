@@ -27,7 +27,6 @@ layout(location = 3) out vec4 vertexColor;
 // CUSTOM CODE
 #ifndef OIT_ALPHA_ONLY
 layout(location = 4) out vec4 lightColor;
-layout(location = 5) out vec4 maxLightColor;
 #endif
 // END CUSTOM CODE
 
@@ -37,11 +36,11 @@ void main() {
     sphericalVertexDistance = fog_spherical_distance(Position);
     cylindricalVertexDistance = fog_cylindrical_distance(Position);
     texCoord0 = UV0;
+    
 // CUSTOM CODE
     vertexColor = Color;
 #ifndef OIT_ALPHA_ONLY
     lightColor = sample_lightmap(Sampler2, UV2);
-    maxLightColor = sample_lightmap(Sampler2, ivec2(240.0, 240.0));
 #endif
 // END CUSTOM CODE
 }

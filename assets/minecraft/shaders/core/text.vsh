@@ -37,6 +37,8 @@ void main() {
 #endif
     texCoord0 = UV0;
 
+// CUSTOM CODE
+#ifndef AFFECTED_BY_FOG_AND_LIGHT
     // no shadow text: 
     if (Color.rgb == vec3(78/255., 92/255., 36/255.)) {
         vertexColor = vec4(1);// remove color from no shadow marker
@@ -197,4 +199,5 @@ void main() {
         // remove color from marker
         vertexColor = vec4(1);
     }
+#endif
 }

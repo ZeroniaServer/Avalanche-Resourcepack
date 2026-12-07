@@ -19,7 +19,6 @@ layout(location = 3) in vec4 vertexColor;
 #ifndef OIT_ALPHA_ONLY
 // CUSTOM CODE
 layout(location = 4) in vec4 lightColor;
-layout(location = 5) in vec4 maxLightColor;
 // END CUSTOM CODE
 layout(location = 0) out vec4 fragColor;
 #endif
@@ -39,11 +38,10 @@ void main() {
 
     // CUSTOM CODE
     float alpha = textureLod(Sampler0, texCoord0, 0.0).a * 255.0;
-    bool emissive = check_alpha(alpha, 250.0);
     #ifndef OIT_ALPHA_ONLY
-    color = apply_global_emissive(color, emissive ? maxLightColor : lightColor, emissive ? 255.0 : alpha);
+    color = apply_global_emissive(color, lightColor, alpha);
     #else
-    if (emissive) color.a = 1;
+    if (check_alpha(alpha, 250.0)) color.a = 1;
     #endif
     // END CUSTOM CODE
 
