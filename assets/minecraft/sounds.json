@@ -94,8 +94,7 @@
 	"iceballhit": {
         "sounds": [
             "weapon/iceball/impact"
-        ],
-        "subtitle": "subtitles.iceball.impact"
+        ]
     },
 	"avalanchetrigger": {
         "sounds": [
@@ -460,12 +459,6 @@
             "random/bow"
         ],
         "subtitle": "subtitles.entity.snowball.throw"
-    },
-    "iceballthrow": {
-        "sounds": [
-            "random/bow"
-        ],
-        "subtitle": "subtitles.iceball.throw"
     },
     "snowglobethrow": {
         "sounds": [
