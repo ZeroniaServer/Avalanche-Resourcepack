@@ -14,10 +14,6 @@
         },
         {
             "type": "single",
-            "resource": "minecraft:custom_gui/iceball"
-        },
-        {
-            "type": "single",
             "resource": "minecraft:custom/snowman_body"
         },
         {
